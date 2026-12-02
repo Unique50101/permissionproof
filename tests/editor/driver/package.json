@@ -1,0 +1,10 @@
+{
+	"name": "permissionproof-editor-test-driver",
+	"displayName": "PermissionProof Editor Test Driver",
+	"version": "0.0.0",
+	"private": true,
+	"publisher": "local-tests",
+	"engines": {
+		"vscode": "^1.90.0"
+	}
+}

@@ -38,6 +38,7 @@ const help = `PermissionProof · Test every permission before you ship.
   dashboard  Open a saved run on a local HTTP server
   explain    Explain one requirement from a saved run
   compare    Compare two saved runs with matching project and environment
+  mcp        Start the read-only MCP server over standard input/output
   doctor     Check the current Node runtime and working directory
   version    Show package version
 
@@ -128,6 +129,11 @@ export async function main(argv: string[]) {
 			return;
 		}
 		switch (command) {
+			case "mcp": {
+				const { serve } = await import("../../integrations/mcp/index.js");
+				serve();
+				return;
+			}
 			case "version":
 			case "--version":
 				console.log("0.1.0-dev.1");

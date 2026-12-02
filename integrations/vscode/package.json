@@ -2,8 +2,8 @@
 	"name": "permissionproof",
 	"displayName": "PermissionProof",
 	"description": "JSON policy completion and validation for PermissionProof",
-	"version": "0.1.0-dev.1",
-	"publisher": "UniqueOSS",
+	"version": "0.1.0",
+	"publisher": "uniqueoss",
 	"license": "MIT",
 	"repository": "https://github.com/Unique50101/permissionproof",
 	"engines": {
@@ -35,5 +35,6 @@
 		"schemas/schema.json",
 		"README.md",
 		"LICENSE"
-	]
+	],
+	"homepage": "https://github.com/Unique50101/permissionproof#readme"
 }

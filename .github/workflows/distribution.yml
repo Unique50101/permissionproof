@@ -35,7 +35,9 @@ jobs:
           npm pack --pack-destination release-files
           python -m pip wheel --no-deps --wheel-dir release-files integrations/python
           cd integrations/vscode
-          npx --yes --package @vscode/vsce@4.1.1 vsce package --no-dependencies --out ../../release-files/permissionproof-0.1.0-dev.1.vsix
+          npx --yes --package @vscode/vsce@4.1.1 vsce package --pre-release --no-dependencies --out ../../release-files/permissionproof-0.1.0-dev.1.vsix
+      - name: Verify the installed VSIX in VS Code
+        run: xvfb-run -a node scripts/editor-smoke.mjs release-files/permissionproof-0.1.0-dev.1.vsix
       - name: Verify clean installs
         run: |
           npm install --prefix "$RUNNER_TEMP/pp-consumer" --ignore-scripts --omit=dev ./release-files/*.tgz
@@ -65,4 +67,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.0-dev.1 release-files/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "PermissionProof 0.1.0-dev.1" --notes "Developer preview of local authorization contracts, cross-layer evidence, dashboard and CI gate. Download the npm tarball, Python wheel, VS Code schema extension and checksums. See docs/development-report.md and docs/release-checklist.md for supported scope and verification."
+          set -euo pipefail
+          tag=v0.1.0-dev.1
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.tag_name=="v0.1.0-dev.1") | [.id,.draft] | @tsv')
+          if [[ -n "$release" ]]; then
+            read -r release_id draft_flag <<< "$release"
+            [[ "$draft_flag" == true ]] || { echo "Tag already has a published release"; exit 1; }
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -f target_commitish="$GITHUB_SHA" --silent
+            gh release upload "$tag" release-files/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" release-files/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "PermissionProof 0.1.0-dev.1" --notes "Local permission contracts, evidence reports, a CI gate and editor schema completion. See docs/guide.md."
+          fi
