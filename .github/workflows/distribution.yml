@@ -74,7 +74,20 @@ jobs:
             read -r release_id draft_flag <<< "$release"
             [[ "$draft_flag" == true ]] || { echo "Tag already has a published release"; exit 1; }
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -f target_commitish="$GITHUB_SHA" --silent
-            gh release upload "$tag" release-files/* --repo "$GITHUB_REPOSITORY" --clobber
+            for file in release-files/*; do
+              name=${file##*/}
+              # Upload and verify the candidate before replacing any prior draft asset.
+              candidate_name="$name.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"
+              result=$(curl --fail-with-body -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/octet-stream" --data-binary "@$file" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$candidate_name")
+              candidate_id=$(jq -er '.id' <<< "$result")
+              expected="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+              jq -e --arg d "$expected" '.state=="uploaded" and .digest==$d' <<< "$result" >/dev/null
+              old_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" | jq -r --arg n "$name" '.[] | select(.name==$n) | .id')
+              if [[ -n "$old_id" ]]; then
+                gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$old_id" --silent
+              fi
+              gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/assets/$candidate_id" -f name="$name" --silent
+            done
           else
             gh release create "$tag" release-files/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "PermissionProof 0.1.0-dev.1" --notes "Local permission contracts, evidence reports, a CI gate and editor schema completion. See docs/guide.md."
           fi
