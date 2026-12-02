@@ -55,7 +55,7 @@ Declared coverage = (passed + failed selected layer checks) / all declared layer
 - **Python**. The wrapper in integrations/python calls the installed CLI, which requires Node. Its validate, evaluate and report functions work in a project test suite or notebook. Use a trusted executable path. The wrapper preserves failure and incomplete exit codes.
 - **MCP**. Configure a stdio client with `{"command":"node","args":["/absolute/path/to/permissionproof/dist/mcp.js"]}`. The four read-only tools validate, evaluate, explain or compare inline data. Client UI-specific setup varies.
 - **VS Code**. The extension under integrations/vscode contributes schema completion and diagnostics for JSON in untrusted workspaces. A schema-only extension has no activation code. Use a locally packaged VSIX for manual installation.
-- **GitHub Actions**. Generate observations with your own reviewed tests, setting their commit to GITHUB_SHA. Use the Action afterward. The repository CI generates isolated shop evidence before calling its local Action. For downstream use, pin a reviewed commit in place of the placeholder below.
+- **GitHub Actions**. Generate observations with your own reviewed tests, setting their commit to GITHUB_SHA. Use the Action afterward. The repository CI generates isolated shop evidence before calling its local Action. The example pins the reviewed implementation commit that passed the three-OS CI matrix.
 
 ```yaml
 permissions:
@@ -65,7 +65,7 @@ steps:
     with:
       persist-credentials: false
   # Run your project's normal tests here to produce evidence.json.
-  - uses: Unique50101/permissionproof@REVIEWED_COMMIT_SHA
+  - uses: Unique50101/permissionproof@3dc58e91c22b9809c0b19590b5a743c00b3bce36
     with:
       config: permissionproof.json
       evidence: evidence.json

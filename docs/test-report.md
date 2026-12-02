@@ -12,9 +12,9 @@
 | Firestore Emulator, Java 21 and official rules SDK | Corrected 2/2 passed. Regression 1 passed and 1 failed. The guest denial held in both. |
 | Real SQL and GraphQL | PGlite ordinary-role RLS and a nested GraphQL field assertion passed inside the integration suite. |
 | Browser | Chromium verified filter counts, sorting, finding expansion, dark mode, JSON export, mobile width and the two rendered identities. |
-| GitHub CI | All four jobs on the initial implementation passed. [Windows, macOS, Ubuntu and Firestore run](https://github.com/Unique50101/permissionproof/actions/runs/46839528218) |
+| GitHub CI | All four jobs passed on the final implementation commit. [Windows, macOS, Ubuntu and Firestore run](https://github.com/Unique50101/permissionproof/actions/runs/46858155344) |
 | npm audit | Zero known advisories in the root and Firestore fixture lockfiles after upgrading the example's transitive gRPC dependency and rerunning the emulator tests. |
-| Package checks | Local npm tarball installation and shop run, Python wheel packaging, VSIX archive validation. See the distribution workflow for independent clean-install checks. |
+| Package checks | Local npm tarball installation and shop run, installed Python wheel validation, evaluation, and Markdown export; VSIX archive validation. [Independent distribution and clean-install run](https://github.com/Unique50101/permissionproof/actions/runs/46858155306). |
 
 ## Reproduce
 
