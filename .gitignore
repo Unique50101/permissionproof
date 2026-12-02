@@ -9,3 +9,5 @@ __pycache__/
 .coverage
 .firebase/
 test-results/
+*.egg-info/
+integrations/python/build/

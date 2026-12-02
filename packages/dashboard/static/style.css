@@ -345,3 +345,7 @@ dialog::backdrop {
 		padding: 13px;
 	}
 }
+
+.history {
+	margin-bottom: 14px;
+}

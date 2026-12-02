@@ -8,5 +8,8 @@
 	"dependencies": {
 		"firebase": "13.4.0",
 		"@firebase/rules-unit-testing": "6.0.0"
+	},
+	"overrides": {
+		"@grpc/grpc-js": "1.13.6"
 	}
 }

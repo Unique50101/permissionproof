@@ -1,4 +1,4 @@
-# PermissionProof
+# <img src="assets/permissionproof.svg" alt="" width="32" align="center"> PermissionProof
 
 **Test every permission before you ship.** A local-first authorization contract checker from Unique Open Sources. Declare what an actor may do once, and see the evidence for each application layer side by side.
 
@@ -22,6 +22,10 @@ The regression command intentionally exits 1 and writes its run before exiting. 
 |---|---|---|---|
 | Owner reads own order, corrected | Passed | Passed | Passed |
 | Same requirement, regression | Passed | Failed | Passed |
+
+![PermissionProof dashboard showing the API regression](assets/dashboard.png)
+
+[Animated dashboard walkthrough](assets/walkthrough.gif) · [Actual CLI output](assets/cli.png)
 
 ## Use your own test evidence
 

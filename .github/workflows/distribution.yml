@@ -1,0 +1,68 @@
+name: Build preview packages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Attach verified packages to a new draft GitHub release
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build && npm run lint && npm test
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: node scripts/browser.mjs
+      - name: Build distributable files
+        run: |
+          mkdir release-files
+          npm pack --pack-destination release-files
+          python -m pip wheel --no-deps --wheel-dir release-files integrations/python
+          cd integrations/vscode
+          npx --yes --package @vscode/vsce@4.1.1 vsce package --no-dependencies --out ../../release-files/permissionproof-0.1.0-dev.1.vsix
+      - name: Verify clean installs
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pp-consumer" --ignore-scripts --omit=dev ./release-files/*.tgz
+          export PATH="$RUNNER_TEMP/pp-consumer/node_modules/.bin:$PATH"
+          permissionproof test --demo corrected --save "$RUNNER_TEMP/run.json"
+          python -m pip install --no-deps release-files/*.whl
+          python scripts/python-smoke.py "$RUNNER_TEMP/run.json"
+          unzip -t release-files/*.vsix
+          cd release-files && sha256sum * > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: permissionproof-preview
+          path: release-files/
+          if-no-files-found: error
+  draft:
+    if: github.event_name == 'workflow_dispatch' && inputs.draft && github.ref == 'refs/heads/main'
+    needs: packages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: permissionproof-preview
+          path: release-files
+      - name: Prepare GitHub draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0-dev.1 release-files/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "PermissionProof 0.1.0-dev.1" --notes "Developer preview of local authorization contracts, cross-layer evidence, dashboard and CI gate. Download the npm tarball, Python wheel, VS Code schema extension and checksums. See docs/development-report.md and docs/release-checklist.md for supported scope and verification."

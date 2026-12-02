@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { remediation, statuses, type Report } from "../core/index.js";
+import { compare, remediation, statuses, type Report } from "../core/index.js";
 export const esc = (s: unknown) =>
 	String(s).replace(
 		/[&<>"']/g,
@@ -18,7 +18,42 @@ const mark =
 	'<span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h12l4 4v6l-8 7-8-7z" stroke="currentColor" stroke-width="2"/><path d="m8 11 3 3 6-7" stroke="currentColor" stroke-width="2"/></svg></span>';
 const percent = (n: number | null) =>
 	n === null ? "—" : Math.round(n * 1000) / 10 + "%";
-export function html(r: Report) {
+function history(previous: Report, current: Report) {
+	const delta = compare(previous, current);
+	const groups: [string, Report["rows"]][] = [
+		["New failures", delta.introduced],
+		["Resolved", delta.resolved],
+		["Persistent", delta.persistent],
+		["Unverified", delta.unverified],
+	];
+	const details = groups
+		.map(
+			([title, items]) =>
+				'<details class="finding"><summary>' +
+				title +
+				" · " +
+				items.length +
+				"</summary><p>" +
+				esc(
+					items.map((row) => row.id + " / " + row.layer).join(", ") ||
+						"No checks in this group.",
+				) +
+				"</p></details>",
+		)
+		.join("");
+	return (
+		'<section class="history"><h2>Run comparison</h2><p class="hint">' +
+		esc(previous.run) +
+		" → " +
+		esc(current.run) +
+		" · Coverage change " +
+		Math.round(delta.coverageDelta * 1000) / 10 +
+		" percentage points</p>" +
+		details +
+		"</section>"
+	);
+}
+export function html(r: Report, previous?: Report) {
 	const klass = (s: string) => (s === "passed" || s === "failed" ? s : "other");
 	const opt = (x: string) => "<option>" + esc(x) + "</option>";
 	const metric = (label: string, value: string | number, detail: string) =>
@@ -161,7 +196,9 @@ export function html(r: Report) {
 		r.severity.medium +
 		" · Low " +
 		r.severity.low +
-		'</p></section></div><section id="matrix"><div class="matrix-head"><h2>Permission matrix</h2><button id="export">Export JSON</button></div><div class="filters"><input type="search" aria-label="Search checks" id="search" placeholder="Search by rule, actor or resource"><select aria-label="Filter layer" id="layer"><option value="">All layers</option>' +
+		"</p></section></div>" +
+		(previous ? history(previous, r) : "") +
+		'<section id="matrix"><div class="matrix-head"><h2>Permission matrix</h2><button id="export">Export JSON</button></div><div class="filters"><input type="search" aria-label="Search checks" id="search" placeholder="Search by rule, actor or resource"><select aria-label="Filter layer" id="layer"><option value="">All layers</option>' +
 		["frontend", "api", "database"].map(opt).join("") +
 		'</select><select aria-label="Filter status" id="status"><option value="">All outcomes</option>' +
 		statuses.map(opt).join("") +

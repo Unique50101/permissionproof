@@ -43,7 +43,10 @@ export function validate(input: unknown): Config {
 	if (!check(input))
 		throw Error(
 			"Invalid policy at " +
-				(check.errors?.[0]?.instancePath || "/") +
+				(check.errors?.[0]?.instancePath?.replace(
+					/\/identities\/[^/]+/g,
+					"/identities/{actor}",
+				) || "/") +
 				" (" +
 				check.errors?.[0]?.keyword +
 				")",

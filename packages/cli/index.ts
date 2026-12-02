@@ -45,7 +45,7 @@ const help = `PermissionProof · Test every permission before you ship.
   test --demo corrected|regression [--role customer] [--resource orders]
   test --layer frontend|api|database --fail-on low|medium|high|critical
   report --run run.json --format html --out report.html
-  dashboard --run run.json [--port 4173]
+  dashboard --run run.json [--before earlier.json] [--port 4173]
   compare --before first.json --after next.json
   explain --run run.json --id owner-read
   discover --root .    init --out permissionproof.yml --yes
@@ -261,7 +261,13 @@ export async function main(argv: string[]) {
 				const port = Number(s("port") ?? 4173);
 				if (!Number.isInteger(port) || port < 0 || port > 65535)
 					throw Error("Invalid port");
-				const server = serveDashboard(html(readRun(need("run"))), port);
+				const server = serveDashboard(
+					html(
+						readRun(need("run")),
+						s("before") ? readRun(need("before")) : undefined,
+					),
+					port,
+				);
 				server.on("listening", () => {
 					const a = server.address();
 					if (a && typeof a !== "string")

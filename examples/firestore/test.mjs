@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import {
 	initializeTestEnvironment,
 	assertFails,
@@ -80,7 +80,18 @@ for (const variant of ["corrected", "regression"]) {
 				},
 			});
 		}
-		const report = evaluate(cfg, evidenceFor(cfg, entries, variant));
+		const evidence = evidenceFor(
+			cfg,
+			entries,
+			variant,
+			process.env.GITHUB_SHA ?? null,
+		);
+		const report = evaluate(cfg, evidence);
+		mkdirSync(".permissionproof/firestore", { recursive: true });
+		writeFileSync(
+			".permissionproof/firestore/" + variant + ".json",
+			JSON.stringify({ config: cfg, evidence }, null, 2),
+		);
 		const expected = variant === "corrected" ? 0 : 1;
 		if (
 			gate(report) !== expected ||

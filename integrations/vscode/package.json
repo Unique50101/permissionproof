@@ -30,5 +30,10 @@
 				"url": "./schemas/schema.json"
 			}
 		]
-	}
+	},
+	"files": [
+		"schemas/schema.json",
+		"README.md",
+		"LICENSE"
+	]
 }
