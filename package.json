@@ -1,0 +1,61 @@
+{
+	"name": "permissionproof",
+	"version": "0.1.0-dev.1",
+	"description": "Local-first authorization contracts and cross-layer evidence reports",
+	"type": "module",
+	"license": "MIT",
+	"author": "Unique Open Sources",
+	"repository": "github:Unique50101/permissionproof",
+	"homepage": "https://github.com/Unique50101/permissionproof#readme",
+	"engines": {
+		"node": ">=24.12.0"
+	},
+	"bin": {
+		"permissionproof": "dist/cli.js",
+		"permissionproof-mcp": "dist/mcp.js"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/packages/core/index.d.ts",
+			"import": "./dist/packages/core/index.js"
+		},
+		"./schema": "./packages/config/schema.json"
+	},
+	"files": [
+		"dist",
+		"packages/config/schema.json",
+		"examples/shop/permissionproof.json",
+		"LICENSE",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc && node scripts/build.mjs",
+		"typecheck": "tsc --noEmit",
+		"lint": "biome lint packages examples integrations scripts tests",
+		"test": "node --test tests/*.test.mjs",
+		"coverage": "node --experimental-test-coverage --test-coverage-include=dist/packages/core/index.js --test tests/*.test.mjs",
+		"bench": "node scripts/bench.mjs",
+		"prepack": "npm run build"
+	},
+	"dependencies": {
+		"ajv": "8.20.0",
+		"yaml": "2.9.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2",
+		"@electric-sql/pglite": "0.6.1",
+		"@playwright/test": "1.65.2",
+		"@types/node": "24",
+		"@xterm/xterm": "6.0.0",
+		"esbuild": "0.28.2",
+		"graphql": "17.1.0",
+		"typescript": "5.9.3"
+	},
+	"keywords": [
+		"authorization",
+		"rbac",
+		"permission-testing",
+		"firebase",
+		"github-actions"
+	]
+}

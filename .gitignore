@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.permissionproof/
+*.tgz
+*.vsix
+*.log
+.env*
+__pycache__/
+.coverage
+.firebase/
+test-results/

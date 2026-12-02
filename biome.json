@@ -1,0 +1,27 @@
+{
+	"files": {
+		"includes": [
+			"**",
+			"!**/node_modules",
+			"!**/dist",
+			"!**/action",
+			"!**/assets",
+			"!**/.permissionproof"
+		]
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"correctness": {
+				"noUnusedImports": "error",
+				"noUnreachable": "error",
+				"noInvalidUseBeforeDeclaration": "error"
+			},
+			"suspicious": {
+				"noDuplicateObjectKeys": "error",
+				"noDoubleEquals": "error"
+			},
+			"preset": "none"
+		}
+	}
+}

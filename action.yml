@@ -1,0 +1,19 @@
+name: PermissionProof
+description: Compare reviewed permission requirements with local test evidence
+author: Unique Open Sources
+branding:
+  icon: check-square
+  color: gray-dark
+inputs:
+  config:
+    description: Project-relative policy file
+    required: true
+  evidence:
+    description: Project-relative JSON observations created by your tests
+    required: true
+  fail-on:
+    description: Minimum failing severity
+    default: low
+runs:
+  using: node24
+  main: action/index.cjs

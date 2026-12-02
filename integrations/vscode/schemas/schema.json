@@ -1,0 +1,123 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "PermissionProof contract v1",
+	"type": "object",
+	"additionalProperties": false,
+	"properties": {
+		"version": {
+			"const": 1
+		},
+		"project": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9-]{0,47}$"
+		},
+		"environment": {
+			"type": "string",
+			"pattern": "^[a-z][a-z0-9-]{0,47}$"
+		},
+		"identities": {
+			"type": "object",
+			"minProperties": 1,
+			"maxProperties": 250,
+			"propertyNames": {
+				"type": "string",
+				"pattern": "^[a-z][a-z0-9-]{0,47}$"
+			},
+			"additionalProperties": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"role": {
+						"type": "string",
+						"pattern": "^[a-z][a-z0-9-]{0,47}$"
+					},
+					"tenant": {
+						"type": "string",
+						"pattern": "^[a-z][a-z0-9-]{0,47}$"
+					},
+					"session": {
+						"enum": ["active", "guest", "expired"]
+					}
+				},
+				"required": ["role", "tenant", "session"]
+			}
+		},
+		"requirements": {
+			"type": "array",
+			"maxItems": 2000,
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z][a-z0-9-]{0,47}$"
+					},
+					"actor": {
+						"type": "string",
+						"pattern": "^[a-z][a-z0-9-]{0,47}$"
+					},
+					"resource": {
+						"type": "string",
+						"pattern": "^[a-z][a-z0-9-]{0,47}$"
+					},
+					"action": {
+						"type": "string",
+						"pattern": "^[a-z][a-z0-9-]{0,47}$"
+					},
+					"relation": {
+						"enum": ["own", "peer", "other-tenant", "public", "none"]
+					},
+					"effect": {
+						"enum": ["read", "change"]
+					},
+					"expect": {
+						"enum": ["allow", "deny"]
+					},
+					"severity": {
+						"enum": ["low", "medium", "high", "critical"]
+					},
+					"layers": {
+						"type": "object",
+						"minProperties": 1,
+						"additionalProperties": false,
+						"properties": {
+							"frontend": {
+								"type": "string",
+								"pattern": "^[a-z][a-z0-9-]{0,47}$"
+							},
+							"api": {
+								"type": "string",
+								"pattern": "^[a-z][a-z0-9-]{0,47}$"
+							},
+							"database": {
+								"type": "string",
+								"pattern": "^[a-z][a-z0-9-]{0,47}$"
+							}
+						}
+					}
+				},
+				"required": [
+					"id",
+					"actor",
+					"resource",
+					"action",
+					"relation",
+					"effect",
+					"expect",
+					"severity",
+					"layers"
+				]
+			}
+		}
+	},
+	"required": [
+		"version",
+		"project",
+		"environment",
+		"identities",
+		"requirements"
+	]
+}

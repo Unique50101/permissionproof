@@ -1,0 +1,34 @@
+{
+	"name": "permissionproof",
+	"displayName": "PermissionProof",
+	"description": "JSON policy completion and validation for PermissionProof",
+	"version": "0.1.0-dev.1",
+	"publisher": "UniqueOSS",
+	"license": "MIT",
+	"repository": "https://github.com/Unique50101/permissionproof",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": true
+		},
+		"virtualWorkspaces": {
+			"supported": true
+		}
+	},
+	"contributes": {
+		"jsonValidation": [
+			{
+				"fileMatch": [
+					"permissionproof.json",
+					"*.permissionproof.json"
+				],
+				"url": "./schemas/schema.json"
+			}
+		]
+	}
+}

@@ -1,0 +1,177 @@
+{
+	"version": 1,
+	"project": "paper-store",
+	"environment": "fixture",
+	"identities": {
+		"alice": {
+			"role": "customer",
+			"tenant": "north",
+			"session": "active"
+		},
+		"bob": {
+			"role": "customer",
+			"tenant": "north",
+			"session": "active"
+		},
+		"cara": {
+			"role": "customer",
+			"tenant": "south",
+			"session": "active"
+		},
+		"guest": {
+			"role": "visitor",
+			"tenant": "none",
+			"session": "guest"
+		},
+		"expired": {
+			"role": "customer",
+			"tenant": "north",
+			"session": "expired"
+		},
+		"staff": {
+			"role": "employee",
+			"tenant": "north",
+			"session": "active"
+		},
+		"admin": {
+			"role": "admin",
+			"tenant": "north",
+			"session": "active"
+		}
+	},
+	"requirements": [
+		{
+			"id": "owner-read",
+			"actor": "alice",
+			"resource": "orders",
+			"action": "read",
+			"relation": "own",
+			"effect": "read",
+			"expect": "allow",
+			"severity": "medium",
+			"layers": {
+				"frontend": "order-card",
+				"api": "order-detail",
+				"database": "order-view"
+			}
+		},
+		{
+			"id": "peer-read",
+			"actor": "bob",
+			"resource": "orders",
+			"action": "read",
+			"relation": "peer",
+			"effect": "read",
+			"expect": "deny",
+			"severity": "high",
+			"layers": {
+				"frontend": "order-card",
+				"api": "order-detail",
+				"database": "order-view"
+			}
+		},
+		{
+			"id": "tenant-read",
+			"actor": "cara",
+			"resource": "orders",
+			"action": "read",
+			"relation": "other-tenant",
+			"effect": "read",
+			"expect": "deny",
+			"severity": "critical",
+			"layers": {
+				"frontend": "order-card",
+				"api": "order-detail",
+				"database": "order-view"
+			}
+		},
+		{
+			"id": "guest-read",
+			"actor": "guest",
+			"resource": "orders",
+			"action": "read",
+			"relation": "none",
+			"effect": "read",
+			"expect": "deny",
+			"severity": "high",
+			"layers": {
+				"frontend": "order-card",
+				"api": "order-detail",
+				"database": "order-view"
+			}
+		},
+		{
+			"id": "session-read",
+			"actor": "expired",
+			"resource": "orders",
+			"action": "read",
+			"relation": "own",
+			"effect": "read",
+			"expect": "deny",
+			"severity": "high",
+			"layers": {
+				"frontend": "order-card",
+				"api": "order-detail",
+				"database": "order-view"
+			}
+		},
+		{
+			"id": "employee-read",
+			"actor": "staff",
+			"resource": "orders",
+			"action": "read",
+			"relation": "peer",
+			"effect": "read",
+			"expect": "allow",
+			"severity": "medium",
+			"layers": {
+				"frontend": "order-card",
+				"api": "order-detail",
+				"database": "order-view"
+			}
+		},
+		{
+			"id": "admin-read",
+			"actor": "admin",
+			"resource": "orders",
+			"action": "read",
+			"relation": "peer",
+			"effect": "read",
+			"expect": "allow",
+			"severity": "medium",
+			"layers": {
+				"frontend": "order-card",
+				"api": "order-detail",
+				"database": "order-view"
+			}
+		},
+		{
+			"id": "owner-update",
+			"actor": "alice",
+			"resource": "orders",
+			"action": "update",
+			"relation": "own",
+			"effect": "change",
+			"expect": "allow",
+			"severity": "medium",
+			"layers": {
+				"api": "order-update",
+				"database": "order-update"
+			}
+		},
+		{
+			"id": "guest-update",
+			"actor": "guest",
+			"resource": "orders",
+			"action": "update",
+			"relation": "none",
+			"effect": "change",
+			"expect": "deny",
+			"severity": "high",
+			"layers": {
+				"api": "order-update",
+				"database": "order-update"
+			}
+		}
+	]
+}
