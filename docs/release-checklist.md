@@ -11,8 +11,8 @@ Version: 0.1.0-dev.1. The public repository can be used from source. The preview
 | Packaging | Clean npm install, Python wheel validation and report generation, and installed VSIX tests in VS Code |
 | Audit | npm audit for root and emulator example dependency trees |
 | Public registries | Preview published to npm, PyPI and the official MCP Registry. The reusable Action is listed on GitHub Marketplace. |
-| VS Code Marketplace | Publisher `uniqueoss`, extension `permissionproof`, pre-release `0.1.1`. Host tests checked the packaged icon, completion and diagnostics. |
-| Website | Project card and five installation rows merged in [directory PR 1](https://github.com/Unique50101/unique-website/pull/1) and [package PR 2](https://github.com/Unique50101/unique-website/pull/2). Verified all five copy buttons at desktop and mobile widths. |
+| VS Code Marketplace | Publisher `uniqueoss`, extension `permissionproof`, regular release `0.2.0`. Clean install and editor-host checks cover the package, completion and diagnostics. |
+| Website | Project card and five installation rows merged in [directory PR 1](https://github.com/Unique50101/unique-website/pull/1) and [package PR 2](https://github.com/Unique50101/unique-website/pull/2). The [dropdown](https://uniqueoss.com/#permissionproof-packages) was tested at desktop and mobile widths, including keyboard operation and all five copy buttons. |
 
 ## Remaining implementation
 

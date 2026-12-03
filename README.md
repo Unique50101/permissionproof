@@ -20,7 +20,7 @@ permissionproof test --demo corrected
 | [npm CLI and JavaScript API](https://www.npmjs.com/package/permissionproof) | `npm install -g permissionproof@0.1.0-dev.1` |
 | [Python wrapper](https://pypi.org/project/permissionproof/0.1.0.dev1/) | Install the CLI above, then run `python -m pip install permissionproof==0.1.0.dev1` |
 | [GitHub Action](https://github.com/marketplace/actions/permissionproof) | Add `uses: Unique50101/permissionproof@v0.1.0-dev.1` to a workflow step after generating evidence |
-| [VS Code extension](https://marketplace.visualstudio.com/items?itemName=uniqueoss.permissionproof) | `code --install-extension uniqueoss.permissionproof --pre-release` installs the schema extension for VS Code 1.90 or newer |
+| [VS Code extension](https://marketplace.visualstudio.com/items?itemName=uniqueoss.permissionproof) | `code --install-extension uniqueoss.permissionproof` installs the schema extension for VS Code 1.90 or newer |
 | [MCP server](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Unique50101%2Fpermissionproof/versions/0.1.0-dev.1) | Start the stdio server with `npx -y permissionproof@0.1.0-dev.1 mcp` |
 
 The [GitHub pre-release](https://github.com/Unique50101/permissionproof/releases/tag/v0.1.0-dev.1) includes the CLI tarball, Python wheel, VSIX and SHA-256 checksums.
