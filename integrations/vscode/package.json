@@ -2,7 +2,8 @@
 	"name": "permissionproof",
 	"displayName": "PermissionProof",
 	"description": "JSON policy completion and validation for PermissionProof",
-	"version": "0.1.0",
+	"version": "0.1.1",
+	"icon": "icon.png",
 	"publisher": "uniqueoss",
 	"license": "MIT",
 	"repository": "https://github.com/Unique50101/permissionproof",
@@ -32,6 +33,7 @@
 		]
 	},
 	"files": [
+		"icon.png",
 		"schemas/schema.json",
 		"README.md",
 		"LICENSE"

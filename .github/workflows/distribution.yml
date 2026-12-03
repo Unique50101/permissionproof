@@ -8,6 +8,10 @@ on:
         description: Attach verified packages to a new draft GitHub release
         type: boolean
         default: false
+      editor_release:
+        description: Publish a GitHub pre-release with the verified VS Code package
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -35,9 +39,9 @@ jobs:
           npm pack --pack-destination release-files
           python -m pip wheel --no-deps --wheel-dir release-files integrations/python
           cd integrations/vscode
-          npx --yes --package @vscode/vsce@4.1.1 vsce package --pre-release --no-dependencies --out ../../release-files/permissionproof-0.1.0-dev.1.vsix
+          npx --yes --package @vscode/vsce@4.1.1 vsce package --pre-release --no-dependencies --out ../../release-files/
       - name: Verify the installed VSIX in VS Code
-        run: xvfb-run -a node scripts/editor-smoke.mjs release-files/permissionproof-0.1.0-dev.1.vsix
+        run: xvfb-run -a node scripts/editor-smoke.mjs release-files/*.vsix
       - name: Verify clean installs
         run: |
           npm install --prefix "$RUNNER_TEMP/pp-consumer" --ignore-scripts --omit=dev ./release-files/*.tgz
@@ -52,6 +56,30 @@ jobs:
           name: permissionproof-preview
           path: release-files/
           if-no-files-found: error
+  editor-release:
+    if: github.event_name == 'workflow_dispatch' && inputs.editor_release && github.ref == 'refs/heads/main'
+    needs: packages
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: permissionproof-preview
+          path: release-files
+      - name: Publish the tested VSIX
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd release-files
+          sha256sum --check SHA256SUMS
+          files=(permissionproof-*.vsix)
+          [[ ${#files[@]} == 1 ]]
+          package=${files[0]}
+          version=$(unzip -p "$package" extension/package.json | jq -er .version)
+          [[ "$package" == "permissionproof-$version.vsix" ]]
+          gh release create "vscode-v$version" "$package" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "PermissionProof for VS Code $version" --notes "Tested VS Code pre-release. Install the attached VSIX using Extensions: Install from VSIX."
   draft:
     if: github.event_name == 'workflow_dispatch' && inputs.draft && github.ref == 'refs/heads/main'
     needs: packages

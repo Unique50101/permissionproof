@@ -13,7 +13,18 @@ async function eventually(fn, message) {
 exports.run = async function run() {
 	const extension = vscode.extensions.getExtension("uniqueoss.permissionproof");
 	assert.ok(extension, "Packaged PermissionProof extension must be installed");
-	assert.equal(extension.packageJSON.version, "0.1.0");
+	assert.equal(
+		extension.packageJSON.version,
+		require("../../integrations/vscode/package.json").version,
+	);
+	assert.equal(extension.packageJSON.icon, "icon.png");
+	const icon = await vscode.workspace.fs.readFile(
+		vscode.Uri.joinPath(extension.extensionUri, extension.packageJSON.icon),
+	);
+	const png = Buffer.from(icon);
+	assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a");
+	assert.equal(png.readUInt32BE(16), 256);
+	assert.equal(png.readUInt32BE(20), 256);
 	const folder = vscode.workspace.workspaceFolders[0].uri;
 	const uri = vscode.Uri.joinPath(folder, "permissionproof.json");
 	const doc = await vscode.workspace.openTextDocument(uri);
