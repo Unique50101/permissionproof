@@ -52,10 +52,10 @@ Declared coverage = (passed + failed selected layer checks) / all declared layer
 - **Firestore**. Install the locked fixture dependencies with `npm ci --prefix examples/firestore`. Run `node scripts/fetch-emulator.mjs` then `node examples/firestore/run.mjs .permissionproof/firestore.jar` with Java 21 installed. It seeds one synthetic receipt and checks the authenticated owner and the guest through the official SDK. The regression rule denies a legitimate owner. Open the saved run with `node dist/cli.js dashboard --run .permissionproof/firestore/regression.json`. The process exits after cleanup.
 - **PostgreSQL**. The integration suite executes the PostgreSQL engine compiled to WebAssembly in PGlite. It creates a fresh database, sets an ordinary role and tests an RLS policy before and after an over-restrictive change. Full Supabase services and hosted PostgreSQL are outside this fixture.
 - **REST, frontend, and GraphQL**. The shop creates a Fetch Request and calls an in-process handler. Its database oracle reads an independent SQLite view. Component rendering is exercised by the shop and browser test. The separate GraphQL fixture checks a nested field and public sibling in the same result. See the tests for complete executable examples.
-- **Python**. The wrapper in integrations/python calls the installed CLI, which requires Node. Its validate, evaluate and report functions work in a project test suite or notebook. Use a trusted executable path. The wrapper preserves failure and incomplete exit codes.
-- **MCP**. Configure a stdio client with `{"command":"node","args":["/absolute/path/to/permissionproof/dist/mcp.js"]}`. The four read-only tools validate, evaluate, explain or compare inline data. Client UI-specific setup varies.
-- **VS Code**. The extension under integrations/vscode contributes schema completion and diagnostics for JSON in untrusted workspaces. A schema-only extension has no activation code. Use a locally packaged VSIX for manual installation.
-- **GitHub Actions**. Generate observations with your own reviewed tests, setting their commit to GITHUB_SHA. Use the Action afterward. The repository CI generates isolated shop evidence before calling its local Action. The example pins the reviewed implementation commit that passed the three-OS CI matrix.
+- **Python**. Install the npm CLI first, then run `python -m pip install permissionproof==0.1.0.dev1` with Python 3.9 or newer. The wrapper calls the installed CLI. Its validate, evaluate and report functions work in a project test suite or notebook. Use a trusted executable path. The wrapper preserves failure and incomplete exit codes.
+- **MCP**. Configure a stdio client with `{"command":"npx","args":["-y","permissionproof@0.1.0-dev.1","mcp"]}`. The four read-only tools validate, evaluate, explain or compare inline data. Client UI-specific setup varies.
+- **VS Code**. The extension under integrations/vscode contributes schema completion and diagnostics for JSON in untrusted workspaces. A schema-only extension has no activation code. Install the preview with `code --install-extension uniqueoss.permissionproof --pre-release`, then open a file named `permissionproof.json` or ending in `.permissionproof.json`.
+- **GitHub Actions**. Generate observations with your own reviewed tests, setting their commit to GITHUB_SHA. Use the Action afterward. The repository CI generates isolated shop evidence before calling its local Action. The example pins the commit tagged `v0.1.0-dev.1`.
 
 ```yaml
 permissions:
@@ -65,7 +65,7 @@ steps:
     with:
       persist-credentials: false
   # Run your project's normal tests here to produce evidence.json.
-  - uses: Unique50101/permissionproof@3dc58e91c22b9809c0b19590b5a743c00b3bce36
+  - uses: Unique50101/permissionproof@318d1006649c6bcb56a720a2cb26b47145d5c4ad
     with:
       config: permissionproof.json
       evidence: evidence.json
